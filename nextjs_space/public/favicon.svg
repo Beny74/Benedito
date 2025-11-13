@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a4d7a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6ba89d;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="120" fill="url(#grad)"/>
+  <path d="M 128 40 Q 180 60 180 100 Q 180 130 128 140 Q 180 150 180 180 Q 180 220 128 240" 
+        fill="none" stroke="#a8d5ba" stroke-width="3" opacity="0.4"/>
+  <path d="M 128 40 Q 76 60 76 100 Q 76 130 128 140 Q 76 150 76 180 Q 76 220 128 240" 
+        fill="none" stroke="#a8d5ba" stroke-width="3" opacity="0.4"/>
+  <text x="128" y="150" font-family="Arial, sans-serif" font-size="90" font-weight="bold" 
+        fill="#ffffff" text-anchor="middle" dominant-baseline="middle">BS</text>
+</svg>
