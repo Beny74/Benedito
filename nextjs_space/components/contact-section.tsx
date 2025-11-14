@@ -1,11 +1,9 @@
-
 'use client'
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { Calendar, Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Mail, Phone, MapPin, Instagram } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -20,7 +18,7 @@ export function ContactSection() {
     nome: '',
     email: '',
     telefone: '',
-    servico: '',
+    servico: 'sessao-individual',
     dataHorario: '',
     mensagem: ''
   })
@@ -50,27 +48,30 @@ export function ContactSection() {
       const response = await fetch('/api/agendamento', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(agendamentoData)
+        body: JSON.stringify(agendamentoData),
       })
 
       if (response.ok) {
         toast({
-          title: "Agendamento Enviado!",
-          description: "Benedito entrará em contato em breve para confirmar sua sessão.",
-          duration: 5000,
+          title: "Solicitação enviada!",
+          description: "Entraremos em contato em breve para confirmar seu agendamento.",
         })
         setAgendamentoData({
-          nome: '', email: '', telefone: '', servico: '', dataHorario: '', mensagem: ''
+          nome: '',
+          email: '',
+          telefone: '',
+          servico: 'sessao-individual',
+          dataHorario: '',
+          mensagem: ''
         })
       } else {
-        throw new Error('Erro no envio')
+        throw new Error('Erro ao enviar')
       }
     } catch (error) {
       toast({
-        title: "Erro no envio",
-        description: "Tente novamente ou entre em contato por telefone.",
+        title: "Erro",
+        description: "Não foi possível enviar sua solicitação. Tente novamente.",
         variant: "destructive",
-        duration: 5000,
       })
     } finally {
       setLoading(prev => ({ ...prev, agendamento: false }))
@@ -85,29 +86,32 @@ export function ContactSection() {
       const response = await fetch('/api/contato', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(contatoData)
+        body: JSON.stringify(contatoData),
       })
 
       if (response.ok) {
-        // Abrir Gmail Compose
-        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=benneditosantos@gmail.com&su=${encodeURIComponent('Contato pelo Site - ' + contatoData.nome)}&body=${encodeURIComponent(`Nome: ${contatoData.nome}\nTelefone: ${contatoData.telefone}\n\nMensagem:\n${contatoData.mensagem}`)}`
-        window.open(gmailUrl, '_blank')
+        const emailSubject = `Contato de ${contatoData.nome}`
+        const emailBody = `Nome: ${contatoData.nome}%0D%0AEmail: ${contatoData.email}%0D%0ATelefone: ${contatoData.telefone}%0D%0A%0D%0AMensagem:%0D%0A${contatoData.mensagem}`
+        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=benneditosantos@gmail.com&su=${emailSubject}&body=${emailBody}`, '_blank')
         
         toast({
-          title: "Mensagem Enviada!",
-          description: "Seu Gmail foi aberto para enviar a mensagem. Dados salvos com sucesso.",
-          duration: 5000,
+          title: "Mensagem enviada!",
+          description: "Obrigado pelo contato. Responderemos em breve.",
         })
-        setContatoData({ nome: '', email: '', telefone: '', mensagem: '' })
+        setContatoData({
+          nome: '',
+          email: '',
+          telefone: '',
+          mensagem: ''
+        })
       } else {
-        throw new Error('Erro no envio')
+        throw new Error('Erro ao enviar')
       }
     } catch (error) {
       toast({
-        title: "Erro no envio",
-        description: "Tente novamente ou entre em contato por telefone.",
+        title: "Erro",
+        description: "Não foi possível enviar sua mensagem. Tente novamente.",
         variant: "destructive",
-        duration: 5000,
       })
     } finally {
       setLoading(prev => ({ ...prev, contato: false }))
@@ -115,276 +119,257 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contato" className="py-20 section-bg-even">
+    <section id="contato" className="py-24 lg:py-32 bg-white" ref={ref}>
       <div className="container-custom">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <div className="flex items-center justify-center space-x-2 mb-4">
-            <Calendar className="h-6 w-6 text-blue-600" />
-            <span className="text-blue-600 font-semibold text-lg">Inicie sua Transformação</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Agende sua <span className="text-gradient">Primeira Sessão</span>
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            O primeiro passo para sua transformação está a um clique de distância. Vamos conversar?
-          </p>
-        </motion.div>
+        <div className="max-w-4xl mx-auto text-center mb-16">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6 }}
+            className="text-[#C4A891] text-xl mb-4 heading-script"
+            style={{ fontFamily: "'Cormorant', serif" }}
+          >
+            vamos conversar
+          </motion.p>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-4xl md:text-5xl font-bold text-[#1A4D4D] mb-6 heading-main"
+            style={{ fontFamily: "'Cormorant', serif" }}
+          >
+            Entre em Contato
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-lg text-gray-700 leading-relaxed"
+          >
+            Dê o primeiro passo para sua transformação. Entre em contato e agende sua sessão.
+          </motion.p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {/* Formulário de Agendamento */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="bg-white rounded-2xl shadow-xl p-8"
+            transition={{ duration: 0.8 }}
+            className="bg-[#F5F1ED] p-8"
           >
-            <div className="flex items-center space-x-3 mb-6">
-              <div className="bg-blue-100 p-3 rounded-full">
-                <Calendar className="h-6 w-6 text-blue-600" />
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold text-gray-900">Agendar Sessão</h3>
-                <p className="text-gray-600">Escolha o serviço e agende sua transformação</p>
-              </div>
-            </div>
-
+            <h3 className="text-2xl font-semibold text-[#1A4D4D] mb-6 heading-main" style={{ fontFamily: "'Cormorant', serif" }}>
+              Agende sua Sessão
+            </h3>
+            
             <form onSubmit={handleAgendamentoSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="nome-agend">Nome Completo</Label>
-                  <Input
-                    id="nome-agend"
-                    value={agendamentoData.nome}
-                    onChange={(e) => handleAgendamentoChange('nome', e.target.value)}
-                    required
-                    className="pl-4"
-                    placeholder="Seu nome completo"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email-agend">E-mail</Label>
-                  <Input
-                    id="email-agend"
-                    type="email"
-                    value={agendamentoData.email}
-                    onChange={(e) => handleAgendamentoChange('email', e.target.value)}
-                    required
-                    className="pl-4"
-                    placeholder="seu@email.com"
-                  />
-                </div>
-              </div>
-              
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="telefone-agend">Telefone</Label>
-                  <Input
-                    id="telefone-agend"
-                    value={agendamentoData.telefone}
-                    onChange={(e) => handleAgendamentoChange('telefone', e.target.value)}
-                    required
-                    className="pl-4"
-                    placeholder="(415) 000-0000"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="servico">Serviço de Interesse</Label>
-                  <Select value={agendamentoData.servico} onValueChange={(value) => handleAgendamentoChange('servico', value)}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Selecione um serviço" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="sessao-individual">Sessão Individual</SelectItem>
-                      <SelectItem value="terapia-casal">Terapia de Casal</SelectItem>
-                      <SelectItem value="metodo-transformacao">Método Transformação</SelectItem>
-                      <SelectItem value="mentoria-premium">Mentoria Premium</SelectItem>
-                      <SelectItem value="conversa-inicial">Conversa Inicial (Gratuita)</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div>
+                <Label htmlFor="agendamento-nome" className="text-gray-700">Nome Completo</Label>
+                <Input
+                  id="agendamento-nome"
+                  value={agendamentoData.nome}
+                  onChange={(e) => handleAgendamentoChange('nome', e.target.value)}
+                  required
+                  className="mt-2 bg-white border-gray-300 focus:border-[#1A4D4D] focus:ring-[#1A4D4D]"
+                />
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="data-horario">Data/Horário Preferido</Label>
+              <div>
+                <Label htmlFor="agendamento-email" className="text-gray-700">Email</Label>
                 <Input
-                  id="data-horario"
+                  id="agendamento-email"
+                  type="email"
+                  value={agendamentoData.email}
+                  onChange={(e) => handleAgendamentoChange('email', e.target.value)}
+                  required
+                  className="mt-2 bg-white border-gray-300 focus:border-[#1A4D4D] focus:ring-[#1A4D4D]"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="agendamento-telefone" className="text-gray-700">Telefone</Label>
+                <Input
+                  id="agendamento-telefone"
+                  type="tel"
+                  value={agendamentoData.telefone}
+                  onChange={(e) => handleAgendamentoChange('telefone', e.target.value)}
+                  required
+                  className="mt-2 bg-white border-gray-300 focus:border-[#1A4D4D] focus:ring-[#1A4D4D]"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="agendamento-servico" className="text-gray-700">Serviço de Interesse</Label>
+                <Select value={agendamentoData.servico} onValueChange={(value) => handleAgendamentoChange('servico', value)}>
+                  <SelectTrigger className="mt-2 bg-white border-gray-300 focus:border-[#1A4D4D] focus:ring-[#1A4D4D]">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="sessao-individual">Sessão Individual</SelectItem>
+                    <SelectItem value="terapia-casal">Terapia de Casal</SelectItem>
+                    <SelectItem value="metodo-transformacao">Método Transformação</SelectItem>
+                    <SelectItem value="mentoria">Mentoria</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label htmlFor="agendamento-data" className="text-gray-700">Data/Horário Preferido</Label>
+                <Input
+                  id="agendamento-data"
+                  type="datetime-local"
                   value={agendamentoData.dataHorario}
                   onChange={(e) => handleAgendamentoChange('dataHorario', e.target.value)}
                   required
-                  className="pl-4"
-                  placeholder="Ex: Segunda-feira, manhã / 15/12 às 14h"
+                  className="mt-2 bg-white border-gray-300 focus:border-[#1A4D4D] focus:ring-[#1A4D4D]"
                 />
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="mensagem-agend">Mensagem (Opcional)</Label>
+              <div>
+                <Label htmlFor="agendamento-mensagem" className="text-gray-700">Mensagem (opcional)</Label>
                 <Textarea
-                  id="mensagem-agend"
+                  id="agendamento-mensagem"
                   value={agendamentoData.mensagem}
                   onChange={(e) => handleAgendamentoChange('mensagem', e.target.value)}
-                  className="min-h-[100px] pl-4"
-                  placeholder="Conte-me brevemente o que te trouxe até aqui..."
+                  rows={4}
+                  className="mt-2 bg-white border-gray-300 focus:border-[#1A4D4D] focus:ring-[#1A4D4D]"
                 />
               </div>
 
-              <Button
+              <button
                 type="submit"
                 disabled={loading.agendamento}
-                className="w-full bg-blue-600 hover:bg-blue-700 font-semibold py-3 text-lg"
+                className="w-full bg-[#1A4D4D] text-white px-8 py-4 text-sm uppercase tracking-wider font-medium transition-all duration-300 hover:bg-[#0F3E3E] disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading.agendamento ? (
-                  'Enviando...'
-                ) : (
-                  <>
-                    <Calendar className="h-5 w-5 mr-2" />
-                    Agendar Minha Sessão
-                  </>
-                )}
-              </Button>
+                {loading.agendamento ? 'Enviando...' : 'Solicitar Agendamento'}
+              </button>
             </form>
           </motion.div>
 
-          {/* Formulário de Contato + Informações */}
-          <div className="space-y-8">
-            {/* Informações de Contato */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="bg-gradient-to-br from-blue-600 to-green-600 text-white rounded-2xl p-8"
-            >
-              <h3 className="text-2xl font-bold mb-6">Informações de Contato</h3>
-              <div className="space-y-4">
-                <div className="flex items-center space-x-4">
-                  <div className="bg-white/20 p-3 rounded-full">
-                    <Mail className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">E-mail</div>
-                    <div className="text-blue-100">benneditosantos@gmail.com</div>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <div className="bg-white/20 p-3 rounded-full">
-                    <Phone className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">Telefone</div>
-                    <div className="text-blue-100">(415) 504-5239</div>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <div className="bg-white/20 p-3 rounded-full">
-                    <MapPin className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">Localização</div>
-                    <div className="text-blue-100">Bay Area de São Francisco</div>
-                    <div className="text-blue-100 text-sm">Atendimento Online</div>
-                  </div>
-                </div>
-              </div>
+          {/* Informações de Contato e Formulário de Contato */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.8 }}
+            className="space-y-8"
+          >
+            <div className="bg-[#F5F1ED] p-8">
+              <h3 className="text-2xl font-semibold text-[#1A4D4D] mb-6 heading-main" style={{ fontFamily: "'Cormorant', serif" }}>
+                Informações de Contato
+              </h3>
               
-              <div className="mt-8 p-6 bg-white/10 rounded-xl backdrop-blur-sm">
-                <h4 className="font-bold mb-3">Horários de Atendimento</h4>
-                <div className="text-blue-100 space-y-1 text-sm">
-                  <div>Segunda a Sexta: 9h às 19h</div>
-                  <div>Sábado: 9h às 15h</div>
-                  <div>Domingo: Somente emergências</div>
+              <div className="space-y-4">
+                <div className="flex items-start space-x-4">
+                  <Mail className="h-5 w-5 text-[#1A4D4D] mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-gray-800">Email</p>
+                    <a href="mailto:benneditosantos@gmail.com" className="text-gray-600 hover:text-[#1A4D4D] transition-colors">
+                      benneditosantos@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4">
+                  <Phone className="h-5 w-5 text-[#1A4D4D] mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-gray-800">Telefone</p>
+                    <a href="tel:+14155045239" className="text-gray-600 hover:text-[#1A4D4D] transition-colors">
+                      (415) 504-5239
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4">
+                  <MapPin className="h-5 w-5 text-[#1A4D4D] mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-gray-800">Localização</p>
+                    <p className="text-gray-600">Bay Area, San Francisco</p>
+                    <p className="text-sm text-gray-500">Atendimento Online</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4">
+                  <Instagram className="h-5 w-5 text-[#1A4D4D] mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-gray-800">Instagram</p>
+                    <a 
+                      href="https://www.instagram.com/benneditosantos/" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-gray-600 hover:text-[#1A4D4D] transition-colors"
+                    >
+                      @benneditosantos
+                    </a>
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Formulário de Contato Simples */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="bg-white rounded-2xl shadow-xl p-8"
-            >
-              <div className="flex items-center space-x-3 mb-6">
-                <div className="bg-green-100 p-3 rounded-full">
-                  <Mail className="h-6 w-6 text-green-600" />
-                </div>
+            <div className="bg-[#F5F1ED] p-8">
+              <h3 className="text-2xl font-semibold text-[#1A4D4D] mb-6 heading-main" style={{ fontFamily: "'Cormorant', serif" }}>
+                Envie uma Mensagem
+              </h3>
+              
+              <form onSubmit={handleContatoSubmit} className="space-y-6">
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900">Enviar Mensagem</h3>
-                  <p className="text-gray-600">Ou envie uma mensagem direta</p>
-                </div>
-              </div>
-
-              <form onSubmit={handleContatoSubmit} className="space-y-4">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="nome-cont">Nome</Label>
-                    <Input
-                      id="nome-cont"
-                      value={contatoData.nome}
-                      onChange={(e) => handleContatoChange('nome', e.target.value)}
-                      required
-                      className="pl-4"
-                      placeholder="Seu nome"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email-cont">E-mail</Label>
-                    <Input
-                      id="email-cont"
-                      type="email"
-                      value={contatoData.email}
-                      onChange={(e) => handleContatoChange('email', e.target.value)}
-                      required
-                      className="pl-4"
-                      placeholder="seu@email.com"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="telefone-cont">Telefone (Opcional)</Label>
+                  <Label htmlFor="contato-nome" className="text-gray-700">Nome</Label>
                   <Input
-                    id="telefone-cont"
-                    value={contatoData.telefone}
-                    onChange={(e) => handleContatoChange('telefone', e.target.value)}
-                    className="pl-4"
-                    placeholder="(415) 000-0000"
+                    id="contato-nome"
+                    value={contatoData.nome}
+                    onChange={(e) => handleContatoChange('nome', e.target.value)}
+                    required
+                    className="mt-2 bg-white border-gray-300 focus:border-[#1A4D4D] focus:ring-[#1A4D4D]"
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="mensagem-cont">Mensagem</Label>
+                <div>
+                  <Label htmlFor="contato-email" className="text-gray-700">Email</Label>
+                  <Input
+                    id="contato-email"
+                    type="email"
+                    value={contatoData.email}
+                    onChange={(e) => handleContatoChange('email', e.target.value)}
+                    required
+                    className="mt-2 bg-white border-gray-300 focus:border-[#1A4D4D] focus:ring-[#1A4D4D]"
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="contato-telefone" className="text-gray-700">Telefone</Label>
+                  <Input
+                    id="contato-telefone"
+                    type="tel"
+                    value={contatoData.telefone}
+                    onChange={(e) => handleContatoChange('telefone', e.target.value)}
+                    required
+                    className="mt-2 bg-white border-gray-300 focus:border-[#1A4D4D] focus:ring-[#1A4D4D]"
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="contato-mensagem" className="text-gray-700">Mensagem</Label>
                   <Textarea
-                    id="mensagem-cont"
+                    id="contato-mensagem"
                     value={contatoData.mensagem}
                     onChange={(e) => handleContatoChange('mensagem', e.target.value)}
                     required
-                    className="min-h-[80px] pl-4"
-                    placeholder="Como posso ajudá-lo?"
+                    rows={4}
+                    className="mt-2 bg-white border-gray-300 focus:border-[#1A4D4D] focus:ring-[#1A4D4D]"
                   />
                 </div>
 
-                <Button
+                <button
                   type="submit"
                   disabled={loading.contato}
-                  className="w-full bg-green-600 hover:bg-green-700 font-semibold"
+                  className="w-full bg-[#1A4D4D] text-white px-8 py-4 text-sm uppercase tracking-wider font-medium transition-all duration-300 hover:bg-[#0F3E3E] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {loading.contato ? (
-                    'Enviando...'
-                  ) : (
-                    <>
-                      <Send className="h-4 w-4 mr-2" />
-                      Enviar Mensagem
-                    </>
-                  )}
-                </Button>
+                  {loading.contato ? 'Enviando...' : 'Enviar Mensagem'}
+                </button>
               </form>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

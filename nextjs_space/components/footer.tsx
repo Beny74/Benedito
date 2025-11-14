@@ -1,8 +1,7 @@
 
 'use client'
 
-import { Heart, Instagram, Mail, Phone, MapPin } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { Instagram, Mail, Phone, MapPin } from 'lucide-react'
 
 export function Footer() {
   const scrollToSection = (sectionId: string) => {
@@ -10,151 +9,98 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-gray-900 text-white py-16">
-      <div className="container-custom">
-        <div className="grid lg:grid-cols-4 gap-8">
-          {/* Logo e Descrição */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-2"
-          >
-            <div className="flex items-center space-x-2 mb-4">
-              <Heart className="h-8 w-8 text-blue-400" />
-              <span className="text-2xl font-bold">Benedito Santos</span>
+    <footer className="bg-[#1A4D4D] text-white">
+      <div className="container-custom py-16">
+        <div className="max-w-5xl mx-auto text-center mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 heading-main" style={{ fontFamily: "'Cormorant', serif" }}>
+            BENEDITO SANTOS
+          </h2>
+          <p className="text-lg text-white/80">
+            Especialista em Transformação Pessoal
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-12 max-w-5xl mx-auto mb-12">
+          <div className="text-center">
+            <h3 className="text-lg font-semibold mb-4 uppercase tracking-wider">Navegação</h3>
+            <div className="space-y-2">
+              <button
+                onClick={() => scrollToSection('inicio')}
+                className="block w-full text-white/80 hover:text-white transition-colors text-sm uppercase tracking-wider"
+              >
+                Home
+              </button>
+              <button
+                onClick={() => scrollToSection('sobre')}
+                className="block w-full text-white/80 hover:text-white transition-colors text-sm uppercase tracking-wider"
+              >
+                Sobre
+              </button>
+              <button
+                onClick={() => scrollToSection('metodo')}
+                className="block w-full text-white/80 hover:text-white transition-colors text-sm uppercase tracking-wider"
+              >
+                Método
+              </button>
+              <button
+                onClick={() => scrollToSection('servicos')}
+                className="block w-full text-white/80 hover:text-white transition-colors text-sm uppercase tracking-wider"
+              >
+                Serviços
+              </button>
             </div>
-            <p className="text-gray-300 leading-relaxed mb-6 max-w-md">
-              Mais de uma década transformando vidas na comunidade brasileira da Bay Area através do 
-              Método Transformação - despertar de consciência e ativação do propósito de vida.
-            </p>
-            <div className="flex items-center space-x-4">
+          </div>
+
+          <div className="text-center">
+            <h3 className="text-lg font-semibold mb-4 uppercase tracking-wider">Contato</h3>
+            <div className="space-y-3">
+              <a
+                href="mailto:benneditosantos@gmail.com"
+                className="flex items-center justify-center text-white/80 hover:text-white transition-colors text-sm"
+              >
+                <Mail className="h-4 w-4 mr-2" />
+                benneditosantos@gmail.com
+              </a>
+              <a
+                href="tel:+14155045239"
+                className="flex items-center justify-center text-white/80 hover:text-white transition-colors text-sm"
+              >
+                <Phone className="h-4 w-4 mr-2" />
+                (415) 504-5239
+              </a>
+              <div className="flex items-center justify-center text-white/80 text-sm">
+                <MapPin className="h-4 w-4 mr-2" />
+                Bay Area, San Francisco
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <h3 className="text-lg font-semibold mb-4 uppercase tracking-wider">Redes Sociais</h3>
+            <div className="flex justify-center space-x-6">
               <a
                 href="https://www.instagram.com/benneditosantos/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-800 hover:bg-blue-600 p-3 rounded-full transition-colors duration-300 group"
+                className="text-white/80 hover:text-white transition-colors"
               >
-                <Instagram className="h-5 w-5 group-hover:scale-110 transition-transform" />
-              </a>
-              <a
-                href="mailto:benneditosantos@gmail.com"
-                className="bg-gray-800 hover:bg-green-600 p-3 rounded-full transition-colors duration-300 group"
-              >
-                <Mail className="h-5 w-5 group-hover:scale-110 transition-transform" />
-              </a>
-              <a
-                href="tel:+14155045239"
-                className="bg-gray-800 hover:bg-blue-600 p-3 rounded-full transition-colors duration-300 group"
-              >
-                <Phone className="h-5 w-5 group-hover:scale-110 transition-transform" />
+                <Instagram className="h-6 w-6" />
               </a>
             </div>
-          </motion.div>
-
-          {/* Links Rápidos */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <h4 className="text-lg font-semibold mb-4 text-blue-400">Navegação</h4>
-            <ul className="space-y-3">
-              <li>
-                <button
-                  onClick={() => scrollToSection('inicio')}
-                  className="text-gray-300 hover:text-white transition-colors duration-300"
-                >
-                  Início
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection('sobre')}
-                  className="text-gray-300 hover:text-white transition-colors duration-300"
-                >
-                  Sobre
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection('metodo')}
-                  className="text-gray-300 hover:text-white transition-colors duration-300"
-                >
-                  Método Transformação
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection('servicos')}
-                  className="text-gray-300 hover:text-white transition-colors duration-300"
-                >
-                  Serviços
-                </button>
-              </li>
-            </ul>
-          </motion.div>
-
-          {/* Informações de Contato */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <h4 className="text-lg font-semibold mb-4 text-blue-400">Contato</h4>
-            <div className="space-y-4">
-              <div className="flex items-start space-x-3">
-                <Mail className="h-5 w-5 text-blue-400 mt-0.5 flex-shrink-0" />
-                <div>
-                  <div className="text-gray-300 text-sm">E-mail</div>
-                  <a 
-                    href="mailto:benneditosantos@gmail.com" 
-                    className="text-white hover:text-blue-400 transition-colors"
-                  >
-                    benneditosantos@gmail.com
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <Phone className="h-5 w-5 text-blue-400 mt-0.5 flex-shrink-0" />
-                <div>
-                  <div className="text-gray-300 text-sm">Telefone</div>
-                  <a 
-                    href="tel:+14155045239" 
-                    className="text-white hover:text-blue-400 transition-colors"
-                  >
-                    (415) 504-5239
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <MapPin className="h-5 w-5 text-blue-400 mt-0.5 flex-shrink-0" />
-                <div>
-                  <div className="text-gray-300 text-sm">Localização</div>
-                  <div className="text-white">Bay Area de São Francisco</div>
-                  <div className="text-gray-300 text-sm">Atendimento Online</div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+            <p className="mt-4 text-sm text-white/60">
+              @benneditosantos
+            </p>
+          </div>
         </div>
 
-        {/* Divisor e Copyright */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="border-t border-gray-800 mt-12 pt-8"
-        >
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="text-gray-400 text-sm text-center md:text-left">
-              © 2024 Benedito Santos. Todos os direitos reservados.
-            </div>
-            <div className="text-gray-400 text-sm text-center md:text-right">
-              Transformando vidas na Bay Area desde 2014
-            </div>
-          </div>
-        </motion.div>
+        <div className="border-t border-white/20 pt-8 text-center">
+          <p className="text-sm text-white/60">
+            © {new Date().getFullYear()} Benedito Santos. Todos os direitos reservados.
+          </p>
+          <p className="text-xs text-white/40 mt-2">
+            Atendimento online para a comunidade brasileira
+          </p>
+        </div>
       </div>
     </footer>
   )
