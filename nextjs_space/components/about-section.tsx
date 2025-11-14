@@ -14,7 +14,7 @@ export function AboutSection() {
 
   const qualifications = [
     { icon: GraduationCap, text: 'Economia, Administração, Gestão de Pessoas e Docência' },
-    { icon: Brain, text: 'Psicanálise, Psicologia e Filosofia' },
+    { icon: Brain, text: 'Psicanálise e Filosofia' },
     { icon: Heart, text: 'PNL, Hipnoterapia e Coaching' },
     { icon: Target, text: 'Eneagrama e Neuroterapia' },
   ]
@@ -46,7 +46,7 @@ export function AboutSection() {
             </p>
 
             <p className="text-base text-gray-600 leading-relaxed">
-              Com uma vasta formação acadêmica que inclui economia, administração de empresas, gestão de pessoas e docência universitária, ele se especializou em áreas como psicanálise, psicologia, filosofia, programação neurolinguística, hipnoterapia, coaching, eneagrama e neuroterapia.
+              Com uma vasta formação acadêmica que inclui economia, administração de empresas, gestão de pessoas e docência universitária, ele se especializou em áreas como psicanálise, filosofia, programação neurolinguística, hipnoterapia, coaching, eneagrama e neuroterapia.
             </p>
 
             <p className="text-base text-gray-600 leading-relaxed">
